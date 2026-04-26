@@ -152,25 +152,29 @@ export default function ApplyForm() {
     setIsSubmitting(true);
 
     try {
-      const body = new URLSearchParams();
-      body.append('form-name', 'application');
-      for (const [key, value] of Object.entries({
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) {
+        throw new Error('Web3Forms access key is not configured');
+      }
+
+      const payload = {
+        access_key: accessKey,
         ...formData,
         phone: `${COUNTRY_CODE}${formData.phone}`,
         guardianPhone: `${COUNTRY_CODE}${formData.guardianPhone}`,
-      })) {
-        body.append(key, value);
-      }
+      };
 
-      const res = await fetch('/__forms.html', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
+          'Content-Type': 'application/json',
         },
-        body: body.toString(),
+        body: JSON.stringify(payload),
       });
 
-      if (res.ok || res.status === 200) {
+      const data = await res.json();
+
+      if (data.success) {
         setSubmitStatus('success');
         setFormData({
           studentName: '',
@@ -188,7 +192,7 @@ export default function ApplyForm() {
         setErrors({});
       } else {
         setSubmitStatus('error');
-        setSubmitError('Something went wrong. Please try again.');
+        setSubmitError(data.message || 'Something went wrong. Please try again.');
       }
     } catch {
       setSubmitStatus('error');

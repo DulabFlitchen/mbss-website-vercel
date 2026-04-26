@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mwandege Boys Secondary School Website
+
+This is the clone website for **Mwandege Boys Secondary School**, built with [Next.js](https://nextjs.org). The site provides information about admissions, academic programs, achievements, and gallery content.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- npm or yarn package manager
+
+### Installation
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Set up environment variables by creating a `.env` file in the root directory:
+
+```env
+NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key_here
+```
+
+### Obtaining a Web3Forms Access Key
+
+The website uses **Web3Forms** for handling contact and application form submissions. To get your access key:
+
+1. Visit [web3forms.com](https://web3forms.com)
+2. Sign up for a free account
+3. Create a new form or select your form
+4. Copy your **Access Key** from the form settings
+5. Paste it into your `.env` file as shown above
+
+### Running the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the website.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/` - Main application directory with pages and components
+  - `components/` - Reusable React components
+    - `forms/` - ContactForm and ApplyForm components (using Web3Forms)
+  - `data/` - Static data (gallery images, etc.)
+  - Pages for different sections (about, academic, achievements, admission, contact, gallery)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Responsive design optimized for mobile and desktop
+- Contact form for inquiries
+- Student application form for admissions
+- Gallery showcase of school activities and achievements
+- SEO optimized with dynamic sitemap and robots.txt
 
-## Deploy on Vercel
+## Form Handling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The website includes two forms that send submissions via Web3Forms:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Contact Form** - For general inquiries
+- **Application Form** - For student admission applications
+
+Both forms validate input on the client-side and submit to Web3Forms API for email delivery.
+
+## Deployment
+
+The easiest way to deploy this app is on [Vercel](https://vercel.com):
+
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Add the `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` environment variable in Vercel settings
+4. Deploy
+
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

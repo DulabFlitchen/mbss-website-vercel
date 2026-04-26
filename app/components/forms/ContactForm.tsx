@@ -112,24 +112,28 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const body = new URLSearchParams();
-      body.append('form-name', 'contact');
-      for (const [key, value] of Object.entries({
-        ...formData,
-        phone: formData.phone ? `${COUNTRY_CODE}${formData.phone}` : '',
-      })) {
-        body.append(key, value);
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) {
+        throw new Error('Web3Forms access key is not configured');
       }
 
-      const res = await fetch('/__forms.html', {
+      const payload = {
+        access_key: accessKey,
+        ...formData,
+        phone: formData.phone ? `${COUNTRY_CODE}${formData.phone}` : '',
+      };
+
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
+          'Content-Type': 'application/json',
         },
-        body: body.toString(),
+        body: JSON.stringify(payload),
       });
 
-      if (res.ok || res.status === 200) {
+      const data = await res.json();
+
+      if (data.success) {
         setSubmitStatus('success');
         setFormData({
           name: '',
@@ -141,7 +145,7 @@ export default function ContactForm() {
         setErrors({});
       } else {
         setSubmitStatus('error');
-        setSubmitError('Something went wrong. Please try again.');
+        setSubmitError(data.message || 'Something went wrong. Please try again.');
       }
     } catch {
       setSubmitStatus('error');
